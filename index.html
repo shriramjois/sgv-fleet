@@ -272,7 +272,7 @@
     </div>
   </section>
 
-  <!-- FLEET SECTION -->
+  <!-- FLEET SECTION WITH MULTI-IMAGE GALLERIES -->
   <section id="fleet" class="py-16 sm:py-20 px-4 bg-slate-100">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-14">
@@ -283,11 +283,20 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-        <!-- 1. Force Urbania -->
+        <!-- 1. Force Urbania (4 Images: urbania.jpg, urbania-1.jpg, urbania-2.jpg, urbania-3.jpg) -->
         <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <div class="h-56 bg-slate-200 relative overflow-hidden">
-              <img src="urbania.jpg" alt="Force Urbania" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
+            <div class="h-56 bg-slate-200 relative overflow-hidden select-none" data-gallery="urbania">
+              <img id="img-urbania" src="urbania.jpg" alt="Force Urbania" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
+              <!-- Gallery Controls -->
+              <button type="button" onclick="changeVehicleSlide('urbania', -1)" aria-label="Previous photo" class="gallery-nav-urbania absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="changeVehicleSlide('urbania', 1)" aria-label="Next photo" class="gallery-nav-urbania absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <span id="counter-urbania" class="gallery-nav-urbania absolute top-3 right-3 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">1 / 4</span>
+              <div id="dots-urbania" class="gallery-nav-urbania absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5"></div>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Force Urbania</h3>
@@ -326,11 +335,20 @@
           </div>
         </div>
 
-        <!-- 2. Toyota Innova Crysta -->
+        <!-- 2. Toyota Innova Crysta (3 Images: crysta.jpg, crysta-1.jpg, crysta-2.jpg) -->
         <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <div class="h-56 bg-slate-200 relative overflow-hidden">
-              <img src="crysta.jpg" alt="Toyota Innova Crysta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/640px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg';"/>
+            <div class="h-56 bg-slate-200 relative overflow-hidden select-none" data-gallery="crysta">
+              <img id="img-crysta" src="crysta.jpg" alt="Toyota Innova Crysta" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/640px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg';"/>
+              <!-- Gallery Controls -->
+              <button type="button" onclick="changeVehicleSlide('crysta', -1)" aria-label="Previous photo" class="gallery-nav-crysta absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="changeVehicleSlide('crysta', 1)" aria-label="Next photo" class="gallery-nav-crysta absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <span id="counter-crysta" class="gallery-nav-crysta absolute top-3 right-3 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">1 / 3</span>
+              <div id="dots-crysta" class="gallery-nav-crysta absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5"></div>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Innova Crysta</h3>
@@ -369,11 +387,19 @@
           </div>
         </div>
 
-        <!-- 3. Toyota Rumion -->
+        <!-- 3. Toyota Rumion (rumion.jpg — auto-enables carousel when more photos are added) -->
         <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <div class="h-56 bg-slate-200 relative overflow-hidden">
-              <img src="rumion.jpg" alt="Toyota Rumion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Toyota_Rumion_engine_shot.jpg/640px-Toyota_Rumion_engine_shot.jpg';"/>
+            <div class="h-56 bg-slate-200 relative overflow-hidden select-none" data-gallery="rumion">
+              <img id="img-rumion" src="rumion.jpg" alt="Toyota Rumion" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Toyota_Rumion_engine_shot.jpg/640px-Toyota_Rumion_engine_shot.jpg';"/>
+              <button type="button" onclick="changeVehicleSlide('rumion', -1)" aria-label="Previous photo" class="gallery-nav-rumion hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="changeVehicleSlide('rumion', 1)" aria-label="Next photo" class="gallery-nav-rumion hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <span id="counter-rumion" class="gallery-nav-rumion hidden absolute top-3 right-3 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">1 / 1</span>
+              <div id="dots-rumion" class="gallery-nav-rumion hidden absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5"></div>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Rumion</h3>
@@ -412,11 +438,19 @@
           </div>
         </div>
 
-        <!-- 4. Force Tempo Traveller -->
+        <!-- 4. Force Tempo Traveller (traveller.jpg — auto-enables carousel when more photos are added) -->
         <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <div class="h-56 bg-slate-200 relative overflow-hidden">
-              <img src="traveller.jpg" alt="Force Tempo Traveller" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
+            <div class="h-56 bg-slate-200 relative overflow-hidden select-none" data-gallery="traveller">
+              <img id="img-traveller" src="traveller.jpg" alt="Force Tempo Traveller" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
+              <button type="button" onclick="changeVehicleSlide('traveller', -1)" aria-label="Previous photo" class="gallery-nav-traveller hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="changeVehicleSlide('traveller', 1)" aria-label="Next photo" class="gallery-nav-traveller hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <span id="counter-traveller" class="gallery-nav-traveller hidden absolute top-3 right-3 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">1 / 1</span>
+              <div id="dots-traveller" class="gallery-nav-traveller hidden absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5"></div>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Force Tempo Traveller (AC)</h3>
@@ -455,11 +489,19 @@
           </div>
         </div>
 
-        <!-- 5. Toyota Etios -->
+        <!-- 5. Toyota Etios (etios.jpg — auto-enables carousel when more photos are added) -->
         <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <div class="h-56 bg-slate-200 relative overflow-hidden">
-              <img src="etios.jpg" alt="Toyota Etios" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/2022_Suzuki_Ertiga_GL.jpg/640px-2022_Suzuki_Ertiga_GL.jpg';"/>
+            <div class="h-56 bg-slate-200 relative overflow-hidden select-none" data-gallery="etios">
+              <img id="img-etios" src="etios.jpg" alt="Toyota Etios" class="w-full h-full object-cover transition-all duration-300" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/2022_Suzuki_Ertiga_GL.jpg/640px-2022_Suzuki_Ertiga_GL.jpg';"/>
+              <button type="button" onclick="changeVehicleSlide('etios', -1)" aria-label="Previous photo" class="gallery-nav-etios hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="changeVehicleSlide('etios', 1)" aria-label="Next photo" class="gallery-nav-etios hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 flex items-center justify-center text-xs transition shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <span id="counter-etios" class="gallery-nav-etios hidden absolute top-3 right-3 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">1 / 1</span>
+              <div id="dots-etios" class="gallery-nav-etios hidden absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5"></div>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Etios</h3>
@@ -1440,6 +1482,78 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
+    // VEHICLE IMAGE GALLERIES (Add new image filenames to any array below to enable its slider)
+    const vehicleGalleries = {
+      urbania: ['urbania.jpg', 'urbania-1.jpg', 'urbania-2.jpg', 'urbania-3.jpg'],
+      crysta: ['crysta.jpg', 'crysta-1.jpg', 'crysta-2.jpg'],
+      rumion: ['rumion.jpg'],
+      traveller: ['traveller.jpg'],
+      etios: ['etios.jpg']
+    };
+
+    const vehicleSlideIndex = {
+      urbania: 0,
+      crysta: 0,
+      rumion: 0,
+      traveller: 0,
+      etios: 0
+    };
+
+    function initVehicleGalleries() {
+      Object.keys(vehicleGalleries).forEach((key) => {
+        const images = vehicleGalleries[key];
+        const navElements = document.querySelectorAll(`.gallery-nav-${key}`);
+        if (images.length > 1) {
+          navElements.forEach(el => el.classList.remove('hidden'));
+          renderVehicleSlide(key);
+        } else {
+          navElements.forEach(el => el.classList.add('hidden'));
+        }
+
+        // Mobile touch swipe support
+        const container = document.querySelector(`[data-gallery="${key}"]`);
+        if (container && images.length > 1) {
+          let touchStartX = 0;
+          container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+          }, { passive: true });
+          container.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 40) changeVehicleSlide(key, 1);
+            if (touchEndX - touchStartX > 40) changeVehicleSlide(key, -1);
+          }, { passive: true });
+        }
+      });
+    }
+
+    function changeVehicleSlide(key, step) {
+      const images = vehicleGalleries[key];
+      if (!images || images.length <= 1) return;
+      vehicleSlideIndex[key] = (vehicleSlideIndex[key] + step + images.length) % images.length;
+      renderVehicleSlide(key);
+    }
+
+    function goToVehicleSlide(key, index) {
+      vehicleSlideIndex[key] = index;
+      renderVehicleSlide(key);
+    }
+
+    function renderVehicleSlide(key) {
+      const images = vehicleGalleries[key];
+      const idx = vehicleSlideIndex[key];
+      const imgEl = document.getElementById(`img-${key}`);
+      const counterEl = document.getElementById(`counter-${key}`);
+      const dotsEl = document.getElementById(`dots-${key}`);
+
+      if (imgEl) imgEl.src = images[idx];
+      if (counterEl) counterEl.innerText = `${idx + 1} / ${images.length}`;
+      if (dotsEl) {
+        dotsEl.innerHTML = images.map((_, i) => `
+          <button type="button" onclick="goToVehicleSlide('${key}', ${i})" aria-label="Photo ${i + 1}" class="h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/75 hover:bg-white'}"></button>
+        `).join('');
+      }
+    }
+
     // SYNCHRONIZED VISITOR COUNTER
     async function initVisitorCounter() {
       const counterEl = document.getElementById('visitor-counter-val');
@@ -1818,6 +1932,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      initVehicleGalleries();
       initVisitorCounter();
       const datePicker = document.getElementById('custDate');
       const returnPicker = document.getElementById('custReturnDate');
