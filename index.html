@@ -565,7 +565,7 @@
       <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         
         <!-- Controls Column -->
-        <div class="md:col-span-7 space-y-6">
+        <div id="calcControlsCol" class="md:col-span-7 space-y-6">
           
           <!-- Segmented Journey Type Selector Inside Calculator -->
           <div>
@@ -583,8 +583,19 @@
             </div>
           </div>
 
+          <!-- Airport Drop Info Banner (Shown ONLY when Airport Drop is selected) -->
+          <div id="calcAirportInfoBox" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2.5 text-emerald-400 font-heading font-extrabold text-sm">
+              <i class="fa-solid fa-plane-departure"></i>
+              <span>24/7 Airport Pickup &amp; Drop Service (BLR &amp; IXE)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Instant fixed-fare quotes for <strong>Kempegowda International Airport (BLR)</strong> and <strong>Mangaluru International Airport (IXE)</strong>. Tap the WhatsApp button to share your pickup point, flight timing, and preferred cab.
+            </p>
+          </div>
+
           <!-- Vehicle Selector -->
-          <div>
+          <div id="calcVehicleWrapper">
             <label class="block text-xs font-bold text-slate-200 uppercase mb-2 tracking-wide">2. Select Vehicle Class</label>
             <select id="calcVehicle" onchange="handleVehicleRateSync()" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:ring-2 focus:ring-amber-400 outline-none">
               <option value="etios">Toyota Etios (4+1 Sedan)</option>
@@ -596,7 +607,7 @@
           </div>
 
           <!-- Manual Rate & Driver Batta Override Panel -->
-          <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+          <div id="calcRateOverrideWrapper" class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
             <div class="flex justify-between items-center mb-3">
               <span class="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-1.5">
                 <i class="fa-solid fa-sliders text-amber-400"></i> Custom Rate &amp; Batta Override
@@ -638,7 +649,7 @@
           </div>
 
           <!-- Distance Slider -->
-          <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+          <div id="calcDistanceWrapper" class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
             <div class="flex justify-between items-center text-xs font-bold text-slate-200 mb-2">
               <span class="uppercase tracking-wide" id="calcDistLabel">4. Total Estimated Distance</span>
               <span id="calcDistanceDisplay" class="text-amber-400 font-extrabold text-sm bg-slate-900 px-3 py-1 rounded-lg border border-slate-700">600 km</span>
@@ -652,7 +663,7 @@
           </div>
 
           <!-- Notice Regarding Tolls & Parking -->
-          <div class="bg-amber-400/10 border-2 border-amber-400/40 rounded-2xl p-4 text-xs">
+          <div id="calcNoticeWrapper" class="bg-amber-400/10 border-2 border-amber-400/40 rounded-2xl p-4 text-xs">
             <div class="flex items-start gap-3">
               <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg mt-0.5 shrink-0"></i>
               <div>
@@ -667,7 +678,7 @@
 
         <!-- Breakdown Card Column -->
         <div class="md:col-span-5 bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between text-center relative shadow-2xl h-full">
-          <div>
+          <div id="calcFareBreakdownContent">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-800 text-amber-300 mb-2">
               <span id="calcTripBadge">Round Trip Estimate</span>
             </div>
@@ -693,15 +704,26 @@
             </div>
           </div>
 
-          <div class="mt-8 pt-4 border-t border-slate-800 space-y-3">
+          <!-- Airport Drop Direct WhatsApp Card Content (Shown ONLY when Airport Drop is selected) -->
+          <div id="calcAirportCardContent" class="hidden py-3 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+              <i class="fa-solid fa-plane-arrival"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-lg text-white">Airport Transfer Desk</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Get immediate cab confirmation &amp; airport drop fare directly on WhatsApp.
+            </p>
+          </div>
+
+          <div id="calcActionButtons" class="mt-8 pt-4 border-t border-slate-800 space-y-3">
             <!-- Direct Airport Drop WhatsApp Button (auto-shown when Airport Drop is selected) -->
-            <button id="calcAirportWaBtn" type="button" onclick="enquireCalcAirportWhatsApp()" class="hidden w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
-              <i class="fa-brands fa-whatsapp text-base"></i> Enquire Airport Drop on WhatsApp
+            <button id="calcAirportWaBtn" type="button" onclick="enquireCalcAirportWhatsApp()" class="hidden w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Enquire Airport Drop on WhatsApp
             </button>
-            <button onclick="directPrintEstimate()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-slate-700 shadow-md">
+            <button id="calcPrintSlipBtn" onclick="directPrintEstimate()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 border border-slate-700 shadow-md">
               <i class="fa-solid fa-file-pdf text-amber-400"></i> Download / Print Estimate Slip
             </button>
-            <button onclick="applyEstimateToBooking()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
+            <button id="calcApplyBookingBtn" onclick="applyEstimateToBooking()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg">
               <i class="fa-solid fa-arrow-down"></i> Apply to Booking Form
             </button>
           </div>
@@ -1254,7 +1276,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 uppercase mb-1.5" data-i18n="lblPhone">Mobile / WhatsApp Number</label>
-            <input type="tel" id="custPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 bg-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none" />
+            <input type="tel" id="custPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 bg-white font-medium focus:ring-2 focus:ring-amber-500 outline-none" />
           </div>
         </div>
 
@@ -1653,12 +1675,23 @@
       const btnRound = document.getElementById('calc-type-round');
       const btnOneWay = document.getElementById('calc-type-oneway');
       const btnAirport = document.getElementById('calc-type-airport');
+
+      const airportInfoBox = document.getElementById('calcAirportInfoBox');
+      const vehicleWrapper = document.getElementById('calcVehicleWrapper');
+      const rateOverrideWrapper = document.getElementById('calcRateOverrideWrapper');
       const daysWrapper = document.getElementById('calcDaysWrapper');
-      const customBattaWrapper = document.getElementById('calcCustomBattaWrapper');
+      const distanceWrapper = document.getElementById('calcDistanceWrapper');
+      const noticeWrapper = document.getElementById('calcNoticeWrapper');
+
+      const fareBreakdownContent = document.getElementById('calcFareBreakdownContent');
+      const airportCardContent = document.getElementById('calcAirportCardContent');
+      const airportWaBtn = document.getElementById('calcAirportWaBtn');
+      const printSlipBtn = document.getElementById('calcPrintSlipBtn');
+      const applyBookingBtn = document.getElementById('calcApplyBookingBtn');
+
       const distLabel = document.getElementById('calcDistLabel');
       const minRuleNote = document.getElementById('calcMinRuleNote');
       const routeHint = document.getElementById('calcRouteHint');
-      const airportWaBtn = document.getElementById('calcAirportWaBtn');
 
       const activeClass = "py-2.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow";
       const inactiveClass = "py-2.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-300 hover:text-white";
@@ -1667,51 +1700,64 @@
       btnOneWay.className = type === 'oneway' ? activeClass : inactiveClass;
       btnAirport.className = type === 'airport' ? activeClass : inactiveClass;
 
+      if (type === 'airport') {
+        // Show only Airport Drop WhatsApp enquiry; hide vehicle class & other details
+        airportInfoBox.classList.remove('hidden');
+        vehicleWrapper.classList.add('hidden');
+        rateOverrideWrapper.classList.add('hidden');
+        daysWrapper.classList.add('hidden');
+        distanceWrapper.classList.add('hidden');
+        noticeWrapper.classList.add('hidden');
+
+        fareBreakdownContent.classList.add('hidden');
+        airportCardContent.classList.remove('hidden');
+        airportWaBtn.classList.remove('hidden');
+        printSlipBtn.classList.add('hidden');
+        applyBookingBtn.classList.add('hidden');
+        return;
+      }
+
+      // Restore controls for Round Trip / One Way
+      airportInfoBox.classList.add('hidden');
+      vehicleWrapper.classList.remove('hidden');
+      rateOverrideWrapper.classList.remove('hidden');
+      daysWrapper.classList.remove('hidden');
+      distanceWrapper.classList.remove('hidden');
+      noticeWrapper.classList.remove('hidden');
+
+      fareBreakdownContent.classList.remove('hidden');
+      airportCardContent.classList.add('hidden');
+      airportWaBtn.classList.add('hidden');
+      printSlipBtn.classList.remove('hidden');
+      applyBookingBtn.classList.remove('hidden');
+
       if (type === 'round') {
-        daysWrapper.classList.remove('hidden');
-        customBattaWrapper.classList.remove('opacity-40', 'pointer-events-none');
-        if (airportWaBtn) airportWaBtn.classList.add('hidden');
         distLabel.innerText = "4. Total Estimated Distance (Round Trip)";
         minRuleNote.innerText = "300 km/day minimum standard applies";
         routeHint.innerText = "BLR ↔ IXE ~750 km";
       } else if (type === 'oneway') {
-        daysWrapper.classList.remove('hidden');
-        customBattaWrapper.classList.remove('opacity-40', 'pointer-events-none');
-        if (airportWaBtn) airportWaBtn.classList.add('hidden');
         distLabel.innerText = "4. One Way Route Distance";
         minRuleNote.innerText = "200-300 km minimum standard on drops";
         routeHint.innerText = "Bangalore → Mysore ~150km / Mangalore ~375km";
-      } else if (type === 'airport') {
-        daysWrapper.classList.add('hidden');
-        customBattaWrapper.classList.add('opacity-40', 'pointer-events-none');
-        if (airportWaBtn) airportWaBtn.classList.remove('hidden');
-        distLabel.innerText = "3. Estimated Airport Transfer Distance";
-        routeHint.innerText = "BLR Airport (~40-50 km) • IXE Airport (~15-60 km)";
       }
 
       calculateFare(true);
     }
 
     function enquireCalcAirportWhatsApp() {
-      const vehicleKey = document.getElementById('calcVehicle').value;
-      const vehicle = fareMatrix[vehicleKey];
-      const distance = document.getElementById('calcDistance').value;
-      const totalFare = document.getElementById('calcTotalFare').innerText;
-
       const text = `*Airport Drop / Pickup Enquiry*%0A` +
                    `--------------------------------%0A` +
                    `Hello Shree Rajarajeshwari Tours,%0A` +
-                   `I would like to enquire about an *Airport Drop / Transfer*:%0A` +
-                   `*Vehicle:* ${encodeURIComponent(vehicle.name)}%0A` +
-                   `*Approx. Distance:* ${encodeURIComponent(distance)} km%0A` +
-                   `*Estimated Fare:* ${encodeURIComponent(totalFare)} (Tolls/Parking at actuals)%0A` +
-                   `Please share cab availability and confirm.%0A` +
+                   `I would like to enquire about an *Airport Drop / Pickup* (BLR / IXE).%0A` +
+                   `Please share cab availability and fare details.%0A` +
                    `--------------------------------%0A` +
                    `_Enquiry via Shree Rajarajeshwari Website_`;
       window.open(`https://wa.me/919008681881?text=${text}`, '_blank');
     }
 
     function calculateFare(autoResetDistance = false) {
+      if (currentCalcTripType === 'airport') return;
+
       const vehicleKey = document.getElementById('calcVehicle').value;
       const vehicle = fareMatrix[vehicleKey];
       const activeRates = getActiveRates();
@@ -1769,24 +1815,6 @@
         totalBatta = days * activeRates.batta;
         document.getElementById('calcDaysDisplay').innerText = `${days} Day${days > 1 ? 's' : ''} (Drop)`;
         minReqEl.innerText = `${minDistance} km minimum for vehicle class`;
-
-      } else if (currentCalcTripType === 'airport') {
-        badgeEl.innerText = "Airport Transfer Estimate";
-        battaRowEl.classList.add('hidden');
-        minReqRow.classList.add('hidden');
-
-        minDistance = 20;
-        maxDistance = 200;
-
-        distSlider.min = minDistance;
-        distSlider.max = maxDistance;
-
-        if (autoResetDistance || parseInt(distSlider.value, 10) < minDistance || parseInt(distSlider.value, 10) > maxDistance) {
-          distSlider.value = 50;
-        }
-
-        totalBatta = 0;
-        days = 1;
       }
 
       let effectiveDistance = parseInt(distSlider.value, 10);
@@ -1832,12 +1860,6 @@
         battaBasis = `${days} Day(s) × ₹${activeRates.batta}/day`;
         totalBatta = days * activeRates.batta;
         document.getElementById('slip-batta-row').classList.remove('hidden');
-      } else if (currentCalcTripType === 'airport') {
-        journeyTitle = "Airport Scheduled Transfer";
-        durationText = "Point to Point";
-        battaBasis = "N/A (Included)";
-        totalBatta = 0;
-        document.getElementById('slip-batta-row').classList.add('hidden');
       } else {
         document.getElementById('slip-batta-row').classList.remove('hidden');
       }
@@ -1904,7 +1926,6 @@
 
       let matchedRadioValue = 'Round Trip';
       if (currentCalcTripType === 'oneway') matchedRadioValue = 'One Way Drop';
-      if (currentCalcTripType === 'airport') matchedRadioValue = 'Airport Transfer';
 
       const targetRadio = document.querySelector(`input[name="tripType"][value="${matchedRadioValue}"]`);
       if (targetRadio) {
