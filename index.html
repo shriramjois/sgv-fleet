@@ -288,9 +288,6 @@
           <div>
             <div class="h-56 bg-slate-200 relative overflow-hidden">
               <img src="urbania.jpg" alt="Force Urbania" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
-              <span class="absolute top-3.5 right-3.5 bg-slate-950/90 text-amber-300 text-xs font-black px-3 py-1.5 rounded-lg border border-slate-800 shadow">
-                ₹40 / km
-              </span>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Force Urbania</h3>
@@ -334,9 +331,6 @@
           <div>
             <div class="h-56 bg-slate-200 relative overflow-hidden">
               <img src="crysta.jpg" alt="Toyota Innova Crysta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/640px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg';"/>
-              <span class="absolute top-3.5 right-3.5 bg-slate-950/90 text-amber-300 text-xs font-black px-3 py-1.5 rounded-lg border border-slate-800 shadow">
-                ₹22 / km
-              </span>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Innova Crysta</h3>
@@ -380,9 +374,6 @@
           <div>
             <div class="h-56 bg-slate-200 relative overflow-hidden">
               <img src="rumion.jpg" alt="Toyota Rumion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Toyota_Rumion_engine_shot.jpg/640px-Toyota_Rumion_engine_shot.jpg';"/>
-              <span class="absolute top-3.5 right-3.5 bg-slate-950/90 text-amber-300 text-xs font-black px-3 py-1.5 rounded-lg border border-slate-800 shadow">
-                ₹17 / km
-              </span>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Rumion</h3>
@@ -426,9 +417,6 @@
           <div>
             <div class="h-56 bg-slate-200 relative overflow-hidden">
               <img src="traveller.jpg" alt="Force Tempo Traveller" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Force_Traveller_Luxury.jpg/640px-Force_Traveller_Luxury.jpg';"/>
-              <span class="absolute top-3.5 right-3.5 bg-slate-950/90 text-amber-300 text-xs font-black px-3 py-1.5 rounded-lg border border-slate-800 shadow">
-                ₹23 / km
-              </span>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Force Tempo Traveller (AC)</h3>
@@ -472,9 +460,6 @@
           <div>
             <div class="h-56 bg-slate-200 relative overflow-hidden">
               <img src="etios.jpg" alt="Toyota Etios" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/2022_Suzuki_Ertiga_GL.jpg/640px-2022_Suzuki_Ertiga_GL.jpg';"/>
-              <span class="absolute top-3.5 right-3.5 bg-slate-950/90 text-amber-300 text-xs font-black px-3 py-1.5 rounded-lg border border-slate-800 shadow">
-                ₹15 / km
-              </span>
             </div>
             <div class="p-6">
               <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-1">Toyota Etios</h3>
@@ -491,7 +476,7 @@
                   <i class="fa-solid fa-snowflake text-amber-600"></i> Rapid Cool AC
                 </span>
                 <span class="inline-flex items-center gap-2 bg-slate-50 text-slate-800 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200">
-                  <i class="fa-solid fa-wallet text-amber-600"></i> Best Per-Km
+                  <i class="fa-solid fa-wallet text-amber-600"></i> Best Value
                 </span>
               </div>
 
@@ -517,7 +502,7 @@
     </div>
   </section>
 
-  <!-- FARE CALCULATOR: FIXED DAYS, DYNAMIC DISTANCE SCALING & CLEAN ALIGNMENT -->
+  <!-- FARE CALCULATOR WITH LIVE EDITABLE RATE & BATTA -->
   <section id="calculator" class="py-16 sm:py-20 px-4 bg-slate-950 text-white border-y border-slate-800">
     <div class="max-w-4xl mx-auto">
       <div class="text-center mb-12">
@@ -528,7 +513,7 @@
           Estimate Your Journey Budget
         </h2>
         <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="calcDesc">
-          Select trip type (Round Trip, One Way, or Airport), adjust distance &amp; days, and download your instant estimate slip.
+          Select trip type (Round Trip, One Way, or Airport), adjust distance, days, or custom rates, and download your instant estimate slip.
         </p>
       </div>
 
@@ -556,13 +541,41 @@
           <!-- Vehicle Selector -->
           <div>
             <label class="block text-xs font-bold text-slate-200 uppercase mb-2 tracking-wide">2. Select Vehicle Class</label>
-            <select id="calcVehicle" onchange="calculateFare(true)" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:ring-2 focus:ring-amber-400 outline-none">
-              <option value="etios">Toyota Etios (₹15/km • Batta ₹400/day)</option>
-              <option value="rumion">Toyota Rumion (₹17/km • Batta ₹500/day)</option>
-              <option value="crysta" selected>Toyota Innova Crysta (₹22/km • Batta ₹500/day)</option>
-              <option value="traveller">Force Tempo Traveller (₹23/km • Batta ₹600/day)</option>
-              <option value="urbania">Force Urbania Luxury (₹40/km • Batta ₹800/day)</option>
+            <select id="calcVehicle" onchange="handleVehicleRateSync()" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:ring-2 focus:ring-amber-400 outline-none">
+              <option value="etios">Toyota Etios (4+1 Sedan)</option>
+              <option value="rumion">Toyota Rumion (6+1 Seater)</option>
+              <option value="crysta" selected>Toyota Innova Crysta (7+1 Seater)</option>
+              <option value="traveller">Force Tempo Traveller (12-20 Seater)</option>
+              <option value="urbania">Force Urbania Luxury (10-17 Seater)</option>
             </select>
+          </div>
+
+          <!-- Manual Rate & Driver Batta Override Panel -->
+          <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-amber-400"></i> Custom Rate &amp; Batta Override
+              </span>
+              <button type="button" onclick="resetVehicleRates()" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition">
+                <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset Default
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="calcCustomRate" class="block text-[11px] font-semibold text-slate-400 mb-1">Unit Rate (₹ / km)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-sm">₹</span>
+                  <input type="number" id="calcCustomRate" min="1" step="1" value="22" oninput="calculateFare(false)" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm font-bold text-white focus:ring-2 focus:ring-amber-400 outline-none" />
+                </div>
+              </div>
+              <div id="calcCustomBattaWrapper">
+                <label for="calcCustomBatta" class="block text-[11px] font-semibold text-slate-400 mb-1">Driver Batta (₹ / day)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-sm">₹</span>
+                  <input type="number" id="calcCustomBatta" min="0" step="50" value="500" oninput="calculateFare(false)" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm font-bold text-white focus:ring-2 focus:ring-amber-400 outline-none" />
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Trip Duration Slider -->
@@ -623,10 +636,6 @@
               <div class="flex justify-between" id="calcBattaRow">
                 <span class="text-slate-400">Driver Allowance (Batta):</span>
                 <span id="calcBattaFare" class="font-bold text-white">₹1,000</span>
-              </div>
-              <div class="flex justify-between text-[11px] text-slate-400">
-                <span>Base Unit Rate:</span>
-                <span id="calcRatePerKm" class="text-emerald-400 font-bold">₹22/km</span>
               </div>
               <div class="flex justify-between text-[11px] text-slate-400" id="calcMinRequirementRow">
                 <span>Distance Standard:</span>
@@ -949,7 +958,7 @@
             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
           </button>
           <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5" data-i18n="faq2A">
-            For all outstation round trips originating from Bangalore or Mangalore, a standard minimum of 300 km per calendar day applies. If the total kilometers driven exceed this cumulative average (e.g. 600 km for 2 days), extra kilometers are charged at the vehicle's standard per-km rate.
+            For all outstation round trips originating from Bangalore or Mangalore, a standard minimum of 300 km per calendar day applies. If the total kilometers driven exceed this cumulative average (e.g. 600 km for 2 days), extra kilometers are charged at the vehicle's standard rate.
           </div>
         </div>
 
@@ -1298,7 +1307,7 @@
 
       <!-- Quotation Specs Table -->
       <div class="space-y-4 text-xs">
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
           <div>
             <p class="text-[10px] text-slate-500 uppercase font-bold">Journey Plan</p>
             <p id="slip-journey-type" class="font-bold text-amber-800 text-sm mt-0.5">Round Trip</p>
@@ -1310,10 +1319,6 @@
           <div>
             <p class="text-[10px] text-slate-500 uppercase font-bold">Distance &bull; Days</p>
             <p id="slip-distance-days" class="font-bold text-slate-950 text-sm mt-0.5">600 km (2 Days)</p>
-          </div>
-          <div>
-            <p class="text-[10px] text-slate-500 uppercase font-bold">Base Unit Rate</p>
-            <p id="slip-base-rate" class="font-bold text-emerald-700 text-sm mt-0.5">₹22 / km</p>
           </div>
         </div>
 
@@ -1328,7 +1333,7 @@
           <tbody class="divide-y divide-slate-100">
             <tr>
               <td class="p-3.5 font-bold text-slate-900">Kilometer Running Charge</td>
-              <td id="slip-km-basis" class="p-3.5 text-slate-700">600 km × ₹22/km</td>
+              <td id="slip-km-basis" class="p-3.5 text-slate-700">600 km (Estimated Distance)</td>
               <td id="slip-km-amount" class="p-3.5 text-right font-black text-slate-950 text-sm">₹13,200</td>
             </tr>
             <tr id="slip-batta-row">
@@ -1463,7 +1468,7 @@
       counterEl.innerText = Number(localFallback).toLocaleString('en-IN');
     }
 
-    // VEHICLE SPECIFICATIONS MATRIX
+    // VEHICLE SPECIFICATIONS MATRIX (DEFAULT VALUES)
     const fareMatrix = {
       etios: { name: 'Toyota Etios (4+1 Sedan)', rate: 15, batta: 400, roundMinKmPerDay: 300, onewayMinKm: 200 },
       rumion: { name: 'Toyota Rumion (6+1 Seater)', rate: 17, batta: 500, roundMinKmPerDay: 300, onewayMinKm: 250 },
@@ -1474,6 +1479,37 @@
 
     let currentCalcTripType = 'round'; // 'round', 'oneway', or 'airport'
 
+    function getActiveRates() {
+      const vehicleKey = document.getElementById('calcVehicle').value;
+      const vehicle = fareMatrix[vehicleKey];
+      const rateInput = document.getElementById('calcCustomRate');
+      const battaInput = document.getElementById('calcCustomBatta');
+
+      const parsedRate = parseFloat(rateInput.value);
+      const parsedBatta = parseFloat(battaInput.value);
+
+      return {
+        rate: !isNaN(parsedRate) && parsedRate >= 0 ? parsedRate : vehicle.rate,
+        batta: !isNaN(parsedBatta) && parsedBatta >= 0 ? parsedBatta : vehicle.batta
+      };
+    }
+
+    function handleVehicleRateSync() {
+      const vehicleKey = document.getElementById('calcVehicle').value;
+      const vehicle = fareMatrix[vehicleKey];
+      document.getElementById('calcCustomRate').value = vehicle.rate;
+      document.getElementById('calcCustomBatta').value = vehicle.batta;
+      calculateFare(true);
+    }
+
+    function resetVehicleRates() {
+      const vehicleKey = document.getElementById('calcVehicle').value;
+      const vehicle = fareMatrix[vehicleKey];
+      document.getElementById('calcCustomRate').value = vehicle.rate;
+      document.getElementById('calcCustomBatta').value = vehicle.batta;
+      calculateFare(false);
+    }
+
     function setCalcTripType(type) {
       currentCalcTripType = type;
       
@@ -1481,7 +1517,7 @@
       const btnOneWay = document.getElementById('calc-type-oneway');
       const btnAirport = document.getElementById('calc-type-airport');
       const daysWrapper = document.getElementById('calcDaysWrapper');
-      const distSlider = document.getElementById('calcDistance');
+      const customBattaWrapper = document.getElementById('calcCustomBattaWrapper');
       const distLabel = document.getElementById('calcDistLabel');
       const minRuleNote = document.getElementById('calcMinRuleNote');
       const routeHint = document.getElementById('calcRouteHint');
@@ -1495,16 +1531,19 @@
 
       if (type === 'round') {
         daysWrapper.classList.remove('hidden');
+        customBattaWrapper.classList.remove('opacity-40', 'pointer-events-none');
         distLabel.innerText = "4. Total Estimated Distance (Round Trip)";
         minRuleNote.innerText = "300 km/day minimum standard applies";
         routeHint.innerText = "BLR ↔ IXE ~750 km";
       } else if (type === 'oneway') {
         daysWrapper.classList.remove('hidden');
+        customBattaWrapper.classList.remove('opacity-40', 'pointer-events-none');
         distLabel.innerText = "4. One Way Route Distance";
         minRuleNote.innerText = "200-300 km minimum standard on drops";
         routeHint.innerText = "Bangalore → Mysore ~150km / Mangalore ~375km";
       } else if (type === 'airport') {
         daysWrapper.classList.add('hidden');
+        customBattaWrapper.classList.add('opacity-40', 'pointer-events-none');
         distLabel.innerText = "3. Estimated Airport Transfer Distance";
         routeHint.innerText = "Bangalore City ↔ BLR Airport (~40-50 km)";
       }
@@ -1515,6 +1554,7 @@
     function calculateFare(autoResetDistance = false) {
       const vehicleKey = document.getElementById('calcVehicle').value;
       const vehicle = fareMatrix[vehicleKey];
+      const activeRates = getActiveRates();
       const daysInput = document.getElementById('calcDays');
       let days = parseInt(daysInput.value, 10);
       if (isNaN(days) || days < 1) {
@@ -1547,7 +1587,7 @@
           distSlider.value = minDistance;
         }
 
-        totalBatta = days * vehicle.batta;
+        totalBatta = days * activeRates.batta;
         document.getElementById('calcDaysDisplay').innerText = `${days} Day${days > 1 ? 's' : ''}`;
         minReqEl.innerText = `${minDistance} km standard (${days} day${days > 1 ? 's' : ''} × 300 km)`;
 
@@ -1566,7 +1606,7 @@
           distSlider.value = minDistance;
         }
 
-        totalBatta = days * vehicle.batta;
+        totalBatta = days * activeRates.batta;
         document.getElementById('calcDaysDisplay').innerText = `${days} Day${days > 1 ? 's' : ''} (Drop)`;
         minReqEl.innerText = `${minDistance} km minimum for vehicle class`;
 
@@ -1599,12 +1639,11 @@
       document.getElementById('calcMaxDistLabel').innerText = `${maxDistance} km`;
       document.getElementById('calcDistanceDisplay').innerText = `${effectiveDistance} km`;
 
-      const baseDistanceFare = effectiveDistance * vehicle.rate;
-      const totalFare = baseDistanceFare + totalBatta;
+      const baseDistanceFare = Math.round(effectiveDistance * activeRates.rate);
+      const totalFare = Math.round(baseDistanceFare + totalBatta);
 
       document.getElementById('calcBaseFare').innerText = `₹${baseDistanceFare.toLocaleString('en-IN')}`;
       document.getElementById('calcBattaFare').innerText = `₹${totalBatta.toLocaleString('en-IN')}`;
-      document.getElementById('calcRatePerKm').innerText = `₹${vehicle.rate}/km`;
       document.getElementById('calcTotalFare').innerText = `₹${totalFare.toLocaleString('en-IN')}`;
     }
 
@@ -1618,19 +1657,20 @@
     function openPrintModal() {
       const vehicleKey = document.getElementById('calcVehicle').value;
       const vehicle = fareMatrix[vehicleKey];
+      const activeRates = getActiveRates();
       const days = parseInt(document.getElementById('calcDays').value, 10) || 1;
       const currentDistance = parseInt(document.getElementById('calcDistance').value, 10);
       
       let journeyTitle = "Round Trip";
       let durationText = `${days} Day(s)`;
-      let battaBasis = `${days} Day(s) × ₹${vehicle.batta}/day`;
-      let totalBatta = days * vehicle.batta;
+      let battaBasis = `${days} Day(s) × ₹${activeRates.batta}/day`;
+      let totalBatta = days * activeRates.batta;
 
       if (currentCalcTripType === 'oneway') {
         journeyTitle = "One Way Highway Drop";
         durationText = `${days} Day(s) Journey`;
-        battaBasis = `${days} Day(s) × ₹${vehicle.batta}/day`;
-        totalBatta = days * vehicle.batta;
+        battaBasis = `${days} Day(s) × ₹${activeRates.batta}/day`;
+        totalBatta = days * activeRates.batta;
         document.getElementById('slip-batta-row').classList.remove('hidden');
       } else if (currentCalcTripType === 'airport') {
         journeyTitle = "Airport Scheduled Transfer";
@@ -1642,8 +1682,8 @@
         document.getElementById('slip-batta-row').classList.remove('hidden');
       }
 
-      const baseDistanceFare = currentDistance * vehicle.rate;
-      const totalFare = baseDistanceFare + totalBatta;
+      const baseDistanceFare = Math.round(currentDistance * activeRates.rate);
+      const totalFare = Math.round(baseDistanceFare + totalBatta);
 
       document.getElementById('slip-current-date').innerText = new Date().toLocaleDateString('en-IN', {
         day: '2-digit', month: 'short', year: 'numeric'
@@ -1652,9 +1692,8 @@
       document.getElementById('slip-journey-type').innerText = journeyTitle;
       document.getElementById('slip-vehicle-name').innerText = vehicle.name;
       document.getElementById('slip-distance-days').innerText = `${currentDistance} km (${durationText})`;
-      document.getElementById('slip-base-rate').innerText = `₹${vehicle.rate} / km`;
 
-      document.getElementById('slip-km-basis').innerText = `${currentDistance} km × ₹${vehicle.rate}/km`;
+      document.getElementById('slip-km-basis').innerText = `${currentDistance} km (Estimated Distance)`;
       document.getElementById('slip-km-amount').innerText = `₹${baseDistanceFare.toLocaleString('en-IN')}`;
 
       document.getElementById('slip-batta-basis').innerText = battaBasis;
@@ -1796,6 +1835,7 @@
       }
 
       handleFormTripTypeChange();
+      handleVehicleRateSync();
       setCalcTripType('round');
       calculateFare(true);
 
@@ -1976,7 +2016,7 @@
         bookTraveller: "Book Tempo Traveller",
         bookEtios: "Book Toyota Etios",
         calcHeading: "Estimate Your Journey Budget",
-        calcDesc: "Select trip type (Round Trip, One Way, or Airport), adjust distance & days, and download your instant estimate slip.",
+        calcDesc: "Select trip type (Round Trip, One Way, or Airport), adjust distance, days, or custom rates, and download your instant estimate slip.",
         routesSub: "Fixed Fare & Outstation Corridors",
         routesHeading: "High-Frequency Routes Across Karnataka",
         routesDesc: "Click 'Select' on any corridor to automatically prefill your booking form.",
@@ -1997,9 +2037,9 @@
         faq1Q: "Are toll charges, parking fees, and interstate permits included in the quote?",
         faq1A: "Our standard quotes include vehicle rental, fuel, and chauffeur charges. Fastag toll charges, parking tickets at tourist destinations, and interstate border entry taxes (if crossing into Kerala, Tamil Nadu, or Andhra Pradesh) are paid as per actuals by the guest during the trip or billed on final invoice.",
         faq2Q: "What is the minimum kilometer rule for outstation cab bookings?",
-        faq2A: "For all outstation round trips originating from Bangalore or Mangalore, a standard minimum of 250 km to 300 km per calendar day applies. If the total kilometers driven exceed this cumulative average, extra kilometers are charged at the vehicle's standard per-km rate.",
+        faq2A: "For all outstation round trips originating from Bangalore or Mangalore, a standard minimum of 300 km per calendar day applies. If the total kilometers driven exceed this cumulative average (e.g. 600 km for 2 days), extra kilometers are charged at the vehicle's standard rate.",
         faq3Q: "How is the driver batta (daily food/stay allowance) calculated?",
-        faq3A: "Driver allowance (Batta) is charged on a per-day basis (typically ₹400–₹800/day depending on vehicle class). If the trip involves night driving between 10:00 PM and 6:00 AM, a standard nominal night allowance applies.",
+        faq3A: "Driver allowance (Batta) is charged on a per-day basis (₹400 for Etios, ₹500 for Crysta/Rumion, ₹600 for Tempo Traveller, and ₹800 for Urbania). If the trip involves night driving between 10:00 PM and 6:00 AM, a standard nominal night allowance applies.",
         faq4Q: "Are your chauffeurs trained for Western Ghats (Charmadi & Shiradi) roads?",
         faq4A: "Yes, 100%. Driving the Western Ghat hairpins (Charmadi, Shiradi, Sampaje, or Bisle Ghat) requires seasoned commercial drivers. All our drivers operating between Mangalore, Udupi, and Bangalore have over 7+ years of ghat handling experience, strictly observing hill-station safety norms.",
         faq5Q: "Do you provide GST invoices for corporate company bookings?",
